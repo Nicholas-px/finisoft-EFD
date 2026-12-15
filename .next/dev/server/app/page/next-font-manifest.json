@@ -1,0 +1,12 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/app/page": [
+      "static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2",
+      "static/media/f462257512209772-s.p.39pl-v7c3qrze.woff2",
+      "static/media/9d036f80216c14ee-s.p.3u4lli0-axodc.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

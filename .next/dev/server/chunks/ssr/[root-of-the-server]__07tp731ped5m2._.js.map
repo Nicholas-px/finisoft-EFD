@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///D:/Games/finisot-efd-website/components/ui/motion-provider.tsx"],"sourcesContent":["\"use client\";\n\nimport { MotionConfig } from \"motion/react\";\nimport type { ReactNode } from \"react\";\n\n/**\n * Motion's global reduced-motion switch. Transform and layout animations are\n * skipped for visitors who ask for reduced motion, while simple opacity\n * changes remain as a gentle enhancement.\n */\nexport function MotionProvider({ children }: { children: ReactNode }) {\n  return <MotionConfig reducedMotion=\"user\">{children}</MotionConfig>;\n}\n"],"names":["MotionProvider","children","reducedMotion"],"mappings":";;;;;AAEA;AAFA;;;AAUO,SAASA,eAAe,EAAEC,QAAQ,EAA2B;IAClE,qBAAO,8OAAC,sMAAY;QAACC,eAAc;kBAAQD;;;;;;AAC7C"}}]
+}

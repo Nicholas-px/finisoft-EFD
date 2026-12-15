@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Light is the default. Add data-theme="dark" to <html> to switch.
+   Every component reads these semantic tokens, never raw hex values.
+------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --ground: #f6f7f2;
+  --surface: #ffffff;
+  --surface-muted: #eff2eb;
+
+  --ink: #0f1d2b;
+  --ink-soft: #475661;
+  --ink-faint: #5d6b74;
+
+  --accent: #0e7c66;
+  --accent-strong: #0a6653;
+  --accent-bright: #8fe3cb;
+  --on-accent: #f6f7f2;
+
+  --tint: #e1f0eb;
+  --tint-strong: #cbe5dc;
+
+  --brand: #0f1d2b;
+  --band: #0f1d2b;
+  --on-dark: #f6f7f2;
+
+  --line: #dce2da;
+  --line-strong: #c5d0c6;
+
+  --shadow-soft:
+    0 32px 64px -36px rgb(15 29 43 / 0.32),
+    0 2px 8px rgb(15 29 43 / 0.04);
+  --shadow-card:
+    0 20px 40px -26px rgb(15 29 43 / 0.3),
+    0 1px 2px rgb(15 29 43 / 0.05);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ground: #0b141c;
+  --surface: #101e28;
+  --surface-muted: #152731;
+
+  --ink: #f0f3ee;
+  --ink-soft: #b4c1c0;
+  --ink-faint: #93a2a2;
+
+  --accent: #5fd3b6;
+  --accent-strong: #7be0c4;
+  --accent-bright: #8fe3cb;
+  --on-accent: #071018;
+
+  --tint: #122c29;
+  --tint-strong: #1b3a35;
+
+  --brand: #071018;
+  --band: #071018;
+  --on-dark: #f6f7f2;
+
+  --line: #22343d;
+  --line-strong: #31464e;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-bright: var(--accent-bright);
+  --color-on-accent: var(--on-accent);
+
+  --color-tint: var(--tint);
+  --color-tint-strong: var(--tint-strong);
+
+  --color-brand: var(--brand);
+  --color-band: var(--band);
+  --color-on-dark: var(--on-dark);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--tint-strong);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Shared layout
+------------------------------------------------------------------- */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Texture: a quiet dot field, never a colour wash
+------------------------------------------------------------------- */
+.dot-field {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(15 29 43 / 0.14) 1px,
+    transparent 1.15px
+  );
+  background-size: 20px 20px;
+}
+
+.dot-field-fade {
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 68% at 50% 42%,
+    #000 22%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 68% at 50% 42%,
+    #000 22%,
+    transparent 76%
+  );
+}
+
+.dot-field-dark {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(246 247 242 / 0.16) 1px,
+    transparent 1.15px
+  );
+  background-size: 22px 22px;
+}
+
+[data-theme="dark"] .dot-field {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(246 247 242 / 0.14) 1px,
+    transparent 1.15px
+  );
+}
+
+/* ------------------------------------------------------------------
+   Motion
+------------------------------------------------------------------- */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes card-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0.18);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-card-fade {
+  animation: card-fade 0.9s ease-out both;
+}
+
+.hero-float {
+  animation: card-float 9s ease-in-out infinite;
+}
+
+.hero-float-slow {
+  animation: card-float 11s ease-in-out infinite;
+}
+
+.bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.soft-pulse {
+  animation: soft-pulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-card-fade,
+  .hero-float,
+  .hero-float-slow,
+  .bar-grow,
+  .soft-pulse {
+    animation: none !important;
+  }
+}
+
+/* Motion is an enhancement: keep all copy visible without it. */
+@media print {
+  [data-reveal],
+  .hero-rise,
+  .hero-card-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
